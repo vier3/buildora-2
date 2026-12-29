@@ -175,33 +175,50 @@ if (!motionReduced && "IntersectionObserver" in window) {
 
 if (!motionReduced) {
   const heroArt = document.querySelector(".hero-art");
+  const parallaxLayers = [...heroArt.querySelectorAll("[data-parallax-depth]")];
+  const dashboard = heroArt.querySelector(".dashboard-card");
   let scrollQueued = false;
-  window.addEventListener("scroll", () => {
+
+  function updateParallax() {
+    const bounds = heroArt.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+      const viewportCenter = window.innerHeight / 2;
+      const artCenter = bounds.top + bounds.height / 2;
+      const offset = Math.max(-50, Math.min(50, (viewportCenter - artCenter) * 0.12));
+      parallaxLayers.forEach((layer) => {
+        const depth = Number(layer.dataset.parallaxDepth);
+        const y = offset * depth;
+        if (layer === dashboard) {
+          layer.style.setProperty("--parallax-y", `${y}px`);
+        } else {
+          layer.style.transform = `translate3d(0, ${y}px, 0)`;
+        }
+      });
+    }
+    scrollQueued = false;
+  }
+
+  function requestParallaxUpdate() {
     if (scrollQueued) return;
     scrollQueued = true;
-    requestAnimationFrame(() => {
-      const bounds = heroArt.getBoundingClientRect();
-      if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
-        const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
-        heroArt.style.setProperty("--scroll-parallax", `${(progress - 0.5) * 22}px`);
-        heroArt.querySelector(".dashboard-card").style.transform =
-          `translateY(var(--scroll-parallax)) rotateY(-7deg) rotateX(2deg)`;
-      }
-      scrollQueued = false;
-    });
-  }, { passive: true });
+    requestAnimationFrame(updateParallax);
+  }
+
+  window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
+  window.addEventListener("resize", requestParallaxUpdate, { passive: true });
+  requestParallaxUpdate();
 
   heroArt.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     const bounds = heroArt.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    heroArt.querySelector(".dashboard-card").style.transform =
-      `translate3d(${x * 7}px, calc(var(--scroll-parallax, 0px) + ${y * 7}px), 0) rotateY(${-7 + x * 4}deg) rotateX(${2 - y * 4}deg)`;
+    dashboard.style.setProperty("--pointer-yaw", `${-7 - x * 10}deg`);
+    dashboard.style.setProperty("--pointer-pitch", `${2 - y * 8}deg`);
   });
   heroArt.addEventListener("pointerleave", () => {
-    heroArt.querySelector(".dashboard-card").style.transform =
-      "translateY(var(--scroll-parallax, 0px)) rotateY(-7deg) rotateX(2deg)";
+    dashboard.style.setProperty("--pointer-yaw", "-7deg");
+    dashboard.style.setProperty("--pointer-pitch", "2deg");
   });
 }
 
