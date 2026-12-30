@@ -255,6 +255,7 @@ if (!motionReduced) {
       const depth = Number(layer.dataset.serviceParallax) || 0;
       layer.style.setProperty("--service-parallax-y", `${offset * depth}px`);
       layer.style.setProperty("--service-parallax-x", `${horizontalOffset * depth}px`);
+      layer.style.setProperty("--service-parallax-rotate", `${offset * depth * 0.08}deg`);
     });
     serviceScrollQueued = false;
   }
