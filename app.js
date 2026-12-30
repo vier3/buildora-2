@@ -236,6 +236,38 @@ if (!motionReduced) {
       dashboard.style.setProperty("--pointer-pitch", "2deg");
     });
   }
+
+  const servicesSection = document.querySelector(".services-section");
+  const serviceLayers = [...document.querySelectorAll("[data-service-parallax]")];
+  let serviceScrollQueued = false;
+
+  function updateServiceParallax() {
+    const bounds = servicesSection.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+      const viewportCenter = window.innerHeight / 2;
+      const sectionCenter = bounds.top + bounds.height / 2;
+      const offset = Math.max(-18, Math.min(18, (viewportCenter - sectionCenter) * 0.065));
+      serviceLayers.forEach((layer) => {
+        const depth = Number(layer.dataset.serviceParallax) || 0;
+        layer.style.setProperty("--service-parallax-y", `${offset * depth}px`);
+      });
+    } else {
+      serviceLayers.forEach((layer) => {
+        layer.style.setProperty("--service-parallax-y", "0");
+      });
+    }
+    serviceScrollQueued = false;
+  }
+
+  function requestServiceParallaxUpdate() {
+    if (serviceScrollQueued) return;
+    serviceScrollQueued = true;
+    requestAnimationFrame(updateServiceParallax);
+  }
+
+  window.addEventListener("scroll", requestServiceParallaxUpdate, { passive: true });
+  window.addEventListener("resize", requestServiceParallaxUpdate, { passive: true });
+  requestServiceParallaxUpdate();
 }
 
 document.querySelector(".contact-form").addEventListener("submit", (event) => {
