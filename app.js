@@ -164,11 +164,15 @@ if (!motionReduced && "IntersectionObserver" in window) {
       }
     });
   }, { threshold: 0.1 });
+  const serviceCards = [...document.querySelectorAll(".service-card")];
   document.querySelectorAll(
     ".section-heading, .service-card, .case-card, .review-card, .faq-list details, .contact-form",
   ).forEach((element, index) => {
     element.classList.add("reveal");
-    element.style.transitionDelay = `${(index % 3) * 55}ms`;
+    const cardIndex = serviceCards.indexOf(element);
+    element.style.transitionDelay = cardIndex >= 0
+      ? `${cardIndex * 140}ms`
+      : `${(index % 3) * 55}ms`;
     revealObserver.observe(element);
   });
 }

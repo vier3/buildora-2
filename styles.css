@@ -130,7 +130,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .heading-aside p { margin: 0 0 19px; color: #72786e; font-size: 11px; line-height: 1.8; }
 .mono-note { color: #888e83; font: 8px var(--mono); letter-spacing: .05em; }
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; align-items: stretch; }
-.service-card { min-width: 0; padding: 17px 18px 0; background: #eceee7; transition: transform .25s, box-shadow .25s; overflow: hidden; }
+.service-card { min-width: 0; position: relative; left: 0; padding: 17px 18px 0; background: #eceee7; transition: transform .25s, box-shadow .25s, left .65s ease; overflow: hidden; }
 .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px #313c2615; }
 .service-top { display: flex; justify-content: space-between; align-items: center; }
 .service-index { color: #7d8278; font: 8px var(--mono); letter-spacing: .05em; }
@@ -342,11 +342,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .toast span { width: 20px; height: 20px; flex: 0 0 20px; display: grid; place-items: center; border-radius: 50%; background: #e5f1da; color: #60834b; }
 .toast.show { opacity: 1; transform: translateY(0); }
 
-.reveal { opacity: 0; transform: translateY(15px); transition: opacity .65s ease, transform .65s ease; }
+.reveal { opacity: 0; transform: translateY(15px); transition: opacity .65s ease, transform .65s ease, left .65s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+.service-card.reveal { left: -38px; }
+.service-card.reveal.visible { left: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .service-card.reveal { left: 0; transition-delay: 0ms !important; }
   [data-parallax-depth] { transform: none !important; will-change: auto !important; }
   [data-service-parallax] { --service-parallax-x: 0 !important; --service-parallax-y: 0 !important; --service-parallax-rotate: 0deg !important; will-change: auto !important; }
 }
