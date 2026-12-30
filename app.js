@@ -242,14 +242,19 @@ if (!motionReduced) {
 
   function updateServiceParallax() {
     const viewportCenter = window.innerHeight / 2;
+    const viewportWidthCenter = window.innerWidth / 2;
     serviceLayers.forEach((layer) => {
       const art = layer.closest(".service-art");
       const bounds = art.getBoundingClientRect();
       const offset = bounds.bottom > 0 && bounds.top < window.innerHeight
-        ? Math.max(-38, Math.min(38, (viewportCenter - (bounds.top + bounds.height / 2)) * 0.18))
+        ? Math.max(-48, Math.min(48, (viewportCenter - (bounds.top + bounds.height / 2)) * 0.24))
+        : 0;
+      const horizontalOffset = bounds.bottom > 0 && bounds.top < window.innerHeight
+        ? Math.max(-16, Math.min(16, (viewportWidthCenter - (bounds.left + bounds.width / 2)) * 0.08))
         : 0;
       const depth = Number(layer.dataset.serviceParallax) || 0;
       layer.style.setProperty("--service-parallax-y", `${offset * depth}px`);
+      layer.style.setProperty("--service-parallax-x", `${horizontalOffset * depth}px`);
     });
     serviceScrollQueued = false;
   }
