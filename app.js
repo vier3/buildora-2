@@ -246,7 +246,7 @@ if (!motionReduced) {
       const art = layer.closest(".service-art");
       const bounds = art.getBoundingClientRect();
       const offset = bounds.bottom > 0 && bounds.top < window.innerHeight
-        ? Math.max(-26, Math.min(26, (viewportCenter - (bounds.top + bounds.height / 2)) * 0.13))
+        ? Math.max(-38, Math.min(38, (viewportCenter - (bounds.top + bounds.height / 2)) * 0.18))
         : 0;
       const depth = Number(layer.dataset.serviceParallax) || 0;
       layer.style.setProperty("--service-parallax-y", `${offset * depth}px`);
