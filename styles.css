@@ -80,7 +80,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-art { min-height: 390px; position: relative; display: grid; place-items: center; perspective: 900px; }
 .orbit { position: absolute; width: 410px; height: 410px; border: 1px solid #dfe1d71e; border-radius: 50%; will-change: transform; }
 .orbit-two { width: 325px; height: 325px; border-color: #e7e8e11c; }
-.dashboard-card { width: min(100%, 430px); position: relative; padding: 20px 23px 14px; background: #fff; border: 1px solid #eceee8; border-radius: 9px; box-shadow: 0 20px 56px #353c291a; transform: translate3d(0, var(--parallax-y, 0px), 0) rotateY(var(--pointer-yaw, -7deg)) rotateX(var(--pointer-pitch, 2deg)); transition: transform .22s cubic-bezier(.2, .75, .3, 1); will-change: transform; z-index: 2; }
+.dashboard-card { width: min(100%, 430px); position: relative; padding: 20px 23px 14px; background: #fff; border: 1px solid #eceee8; border-radius: 9px; box-shadow: 0 20px 56px #353c291a; transform: translate3d(calc(var(--parallax-x, 0px) + var(--pointer-x, 0px)), calc(var(--parallax-y, 0px) + var(--pointer-y, 0px)), 0) rotateY(var(--pointer-yaw, -7deg)) rotateX(var(--pointer-pitch, 2deg)); transition: transform .22s cubic-bezier(.2, .75, .3, 1); will-change: transform; z-index: 2; }
 .dash-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; border-bottom: 1px solid #eff0ec; }
 .dash-brand { display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 800; letter-spacing: -.04em; }
 .dash-brand i { width: 17px; height: 17px; border-radius: 5px; background: var(--ink); color: var(--green); display: grid; place-items: center; font-style: normal; font-size: 11px; }
