@@ -346,7 +346,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
   [data-parallax-depth] { transform: none !important; will-change: auto !important; }
-  [data-service-parallax] { --service-parallax-y: 0 !important; transform: none !important; will-change: auto !important; }
+  [data-service-parallax] { --service-parallax-y: 0 !important; will-change: auto !important; }
 }
 
 @media (min-width: 1500px) { .hero { min-height: 620px; } }

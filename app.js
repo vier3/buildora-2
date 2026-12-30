@@ -237,25 +237,20 @@ if (!motionReduced) {
     });
   }
 
-  const servicesSection = document.querySelector(".services-section");
   const serviceLayers = [...document.querySelectorAll("[data-service-parallax]")];
   let serviceScrollQueued = false;
 
   function updateServiceParallax() {
-    const bounds = servicesSection.getBoundingClientRect();
-    if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
-      const viewportCenter = window.innerHeight / 2;
-      const sectionCenter = bounds.top + bounds.height / 2;
-      const offset = Math.max(-18, Math.min(18, (viewportCenter - sectionCenter) * 0.065));
-      serviceLayers.forEach((layer) => {
-        const depth = Number(layer.dataset.serviceParallax) || 0;
-        layer.style.setProperty("--service-parallax-y", `${offset * depth}px`);
-      });
-    } else {
-      serviceLayers.forEach((layer) => {
-        layer.style.setProperty("--service-parallax-y", "0");
-      });
-    }
+    const viewportCenter = window.innerHeight / 2;
+    serviceLayers.forEach((layer) => {
+      const art = layer.closest(".service-art");
+      const bounds = art.getBoundingClientRect();
+      const offset = bounds.bottom > 0 && bounds.top < window.innerHeight
+        ? Math.max(-26, Math.min(26, (viewportCenter - (bounds.top + bounds.height / 2)) * 0.13))
+        : 0;
+      const depth = Number(layer.dataset.serviceParallax) || 0;
+      layer.style.setProperty("--service-parallax-y", `${offset * depth}px`);
+    });
     serviceScrollQueued = false;
   }
 
